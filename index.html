@@ -1,241 +1,109 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ahmed Gardi – Full-Stack Developer, Thane</title>
-  <meta name="description" content="Ahmed Farooq Gardi, a final-year B.Sc. IT student building full-stack web apps with React, Node.js, MongoDB and PostgreSQL. Open to developer internships." />
-  <meta name="theme-color" content="#030a16" />
-  <meta property="og:title" content="Ahmed Gardi – Full-Stack Developer" />
-  <meta property="og:description" content="Final-year B.Sc. IT student building billing, dashboard and awareness apps end to end. Open to internships." />
-  <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-  <script>document.documentElement.classList.add("js");</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfbf8">
+  <meta name="description" content="Ahmed Farooq Gardi — B.Sc. IT student and developer building useful web projects.">
+  <meta property="og:title" content="Ahmed Farooq Gardi">
+  <meta property="og:description" content="Student, developer and lifelong learner based in Thane, India.">
+  <meta property="og:type" content="website">
+  <title>Ahmed Farooq Gardi</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <a class="skip" href="#work">Skip to projects</a>
-  <canvas id="sea" aria-hidden="true"></canvas>
-  <div class="vignette" aria-hidden="true"></div>
-  <div class="progress" id="progress" aria-hidden="true"></div>
+  <main class="page" id="top">
+    <header class="site-header">
+      <a class="wordmark" href="#top">Ahmed Gardi</a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#notes">Now</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
 
-  <header class="nav" id="nav">
-    <a class="logo" href="#top" aria-label="Ahmed Gardi, back to top"><span>AG</span>Ahmed Gardi</a>
-    <nav aria-label="Primary">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a class="hire" href="mailto:ahmedgardi.3119@gmail.com?subject=Internship%20opportunity">Email me</a>
-  </header>
-
-  <main>
-    <!-- ================= HERO ================= -->
-    <section class="hero" id="top" aria-labelledby="name">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow rv"><span class="dot" aria-hidden="true"></span>Open to developer internships</p>
-          <h1 id="name" class="rv">Ahmed Farooq Gardi</h1>
-          <p class="role rv">Full-Stack Developer &middot; Thane, India</p>
-          <p class="lede rv">Final-year B.Sc. IT student. I build billing tools, dashboards and learning sites from the database up to the screen.</p>
-          <div class="cta rv">
-            <a class="btn solid" href="#work">View projects</a>
-            <a class="btn line" href="#contact">Get in touch</a>
-          </div>
-        </div>
-
-        <div class="scene" id="scene" aria-hidden="true">
-          <div class="rig" id="rig">
-            <div class="card code">
-              <div class="bar"><i></i><i></i><i></i><span>routes/invoices.js</span></div>
-<pre><span class="k">router</span>.<span class="f">post</span>(<span class="s">"/invoices"</span>, auth, <span class="k">async</span> (req, res) =&gt; {
-  <span class="k">const</span> bill = <span class="k">await</span> Bill.<span class="f">create</span>(req.body);
-  <span class="k">await</span> Stock.<span class="f">deduct</span>(bill.items);
-  res.<span class="f">status</span>(<span class="n">201</span>).<span class="f">json</span>(bill);
-});</pre>
-            </div>
-            <div class="card stack">
-              <b>Stack</b>
-              <ul><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>PostgreSQL</li></ul>
-            </div>
-            <div class="card live-card"><span class="pulse"></span>B.Sc. IT &middot; Mumbai University</div>
-          </div>
-        </div>
+    <section class="intro" aria-labelledby="name">
+      <p class="eyebrow">Thane, India <span>·</span> B.Sc. Information Technology</p>
+      <h1 id="name">Ahmed Farooq Gardi</h1>
+      <p class="intro-line">I’m a student who enjoys learning how things work and building useful things with code.</p>
+      <p class="intro-copy">Currently exploring web development, software engineering and practical ways to turn ideas into working projects. This is a small collection of what I’m learning and making.</p>
+      <div class="quick-links">
+        <a href="https://github.com/ahmedgardi3119-cloud" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="mailto:ahmedgardi.3119@gmail.com">Email ↗</a>
+        <a href="#projects">Selected projects ↓</a>
       </div>
-      <a class="scroll-cue" href="#work" aria-label="Scroll to projects"><span></span></a>
     </section>
 
-    <!-- ================= WORK ================= -->
-    <section class="work" id="work" aria-labelledby="work-h">
-      <div class="wrap">
-        <div class="sec-head rv">
-          <p class="kicker">01 &mdash; Projects</p>
-          <h2 id="work-h">Selected work</h2>
-          <p id="ghNote">Three projects, each built end to end.</p>
-        </div>
+    <section class="section" id="about">
+      <div class="section-label">01 / About</div>
+      <div class="section-content">
+        <p>I’m pursuing a B.Sc. in Information Technology at Mumbai University. I like understanding a problem, breaking it into smaller parts, and building a straightforward solution.</p>
+        <p>Most of my learning happens through hands-on projects: writing frontend code, connecting APIs and databases, testing features, and improving the result step by step.</p>
+      </div>
+    </section>
 
-        <article class="proj panel rv" id="p-inventory">
-          <div class="proj-text">
-            <h3>Inventory &amp; Billing System</h3>
-            <p class="sum">A full-stack app for small shop owners: keep track of stock, bill customers at the counter and send the invoice to their WhatsApp.</p>
-            <ul class="feats">
-              <li>Log in with email or phone, using a password or a one-time code, with JWT sessions.</li>
-              <li>Dashboard with revenue, orders, low-stock alerts and a payment-mode donut chart.</li>
-              <li>Point-of-sale billing with live search, discounts and automatic stock deduction.</li>
-              <li>Itemised invoice opens straight in the customer's WhatsApp chat.</li>
-            </ul>
-            <ul class="tags"><li>React</li><li>Tailwind CSS</li><li>Recharts</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li></ul>
-            <p class="live" id="live-inventory-billing-system"></p>
-            <div class="proj-links"><a class="btn solid sm" href="https://github.com/ahmedgardi3119-cloud/inventory-billing-system" target="_blank" rel="noopener">View code on GitHub</a></div>
-          </div>
-          <div class="proj-art tilt" aria-hidden="true">
-            <div class="receipt">
-              <div class="r-head"><b>SHARMA GENERAL STORE</b><span>Sample invoice</span></div>
-              <div class="r-meta"><span>INV-482913</span><span>23 Nov</span></div>
-              <ul class="r-items">
-                <li><span>Basmati rice 5 kg</span><i></i><span>650.00</span></li>
-                <li><span>Toor dal 2 kg</span><i></i><span>310.00</span></li>
-                <li><span>Sunflower oil 1 L</span><i></i><span>165.00</span></li>
-                <li><span>Tea 500 g</span><i></i><span>240.00</span></li>
-              </ul>
-              <div class="r-sum"><span>Discount</span><span>- 25.00</span></div>
-              <div class="r-total"><span>Net payable</span><span>1,340.00</span></div>
-              <div class="r-sent"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Sent on WhatsApp</div>
-            </div>
-          </div>
+    <section class="section" id="projects">
+      <div class="section-label">02 / Selected projects</div>
+      <div class="section-content">
+        <article class="project">
+          <div class="project-top"><h2>Inventory &amp; Billing System</h2><span class="project-type">Web application</span></div>
+          <p>A shop-management project focused on inventory, point-of-sale billing, sales information and customer invoices.</p>
+          <div class="project-meta">React · Node.js · Express · MongoDB</div>
+          <a class="project-link" href="https://github.com/ahmedgardi3119-cloud/inventory-billing-system" target="_blank" rel="noopener">Source code ↗</a>
         </article>
-
-        <article class="proj flip panel rv" id="p-student">
-          <div class="proj-text">
-            <h3>Student Dashboard</h3>
-            <p class="sum">A student management dashboard with its own REST API and a cloud PostgreSQL database behind it.</p>
-            <ul class="feats">
-              <li>Add, edit, delete and list students from a responsive plain HTML, CSS and JavaScript interface.</li>
-              <li>Express API that validates every request and returns clear errors.</li>
-              <li>Works with Supabase, Railway or Render, with SSL handled automatically.</li>
-              <li>Canvas particle background that reacts to the mouse.</li>
-            </ul>
-            <ul class="tags"><li>JavaScript</li><li>Express</li><li>PostgreSQL</li><li>REST API</li><li>Canvas</li></ul>
-            <p class="live" id="live-student-dashboard"></p>
-            <div class="proj-links"><a class="btn solid sm" href="https://github.com/ahmedgardi3119-cloud/student-dashboard" target="_blank" rel="noopener">View code on GitHub</a></div>
-          </div>
-          <div class="proj-art tilt" aria-hidden="true">
-            <div class="sheet">
-              <div class="s-bar"><b>Students</b><span class="s-add">+ Add student</span></div>
-              <div class="s-row s-th"><span>Name</span><span>Age</span><span>Course</span><span></span></div>
-              <div class="s-row"><span>Aarav Patil</span><span>20</span><span>B.Sc. IT</span><span class="s-act">Edit &nbsp; Delete</span></div>
-              <div class="s-row"><span>Sana Sheikh</span><span>21</span><span>B.Com</span><span class="s-act">Edit &nbsp; Delete</span></div>
-              <div class="s-row"><span>Rohan Nair</span><span>19</span><span>BMS</span><span class="s-act">Edit &nbsp; Delete</span></div>
-              <div class="s-row"><span>Isha Kulkarni</span><span>22</span><span>B.Sc. CS</span><span class="s-act">Edit &nbsp; Delete</span></div>
-            </div>
-          </div>
+        <article class="project">
+          <div class="project-top"><h2>Student Dashboard</h2><span class="project-type">Web application</span></div>
+          <p>A student management dashboard with create, edit, delete and listing features, connected to a REST API and database.</p>
+          <div class="project-meta">HTML · CSS · JavaScript · Express · PostgreSQL</div>
+          <a class="project-link" href="https://github.com/ahmedgardi3119-cloud/student-dashboard" target="_blank" rel="noopener">Source code ↗</a>
         </article>
-
-        <article class="proj panel rv" id="p-traces">
-          <div class="proj-text">
-            <h3>Traces: Social Media Safety</h3>
-            <p class="sum">A college community project: an interactive site that shows people what they leave behind online and how to protect it.</p>
-            <ul class="feats">
-              <li>Pages on trackers and ads, social safety, digital footprint and account security, plus a quiz.</li>
-              <li>Interactive pieces: photo metadata reveal, before and after privacy slider, fake-account checker.</li>
-              <li>React 19 and Tailwind CSS 4, deployed automatically with GitHub Actions.</li>
-              <li>Made with my CEP team at Mumbai University.</li>
-            </ul>
-            <ul class="tags"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>React Router</li><li>GitHub Actions</li></ul>
-            <p class="live" id="live-social-media-safety"></p>
-            <div class="proj-links">
-              <a class="btn solid sm" href="https://btwebrahim.github.io/social-media-safety/" target="_blank" rel="noopener">Open live site</a>
-              <a class="btn line sm" href="https://github.com/ahmedgardi3119-cloud/social-media-safety" target="_blank" rel="noopener">View code</a>
-            </div>
-          </div>
-          <div class="proj-art tilt" aria-hidden="true">
-            <div class="check">
-              <div class="c-title">Fake account check</div>
-              <ul>
-                <li class="bad"><i>!</i><span>Account created 3 days ago</span></li>
-                <li class="bad"><i>!</i><span>No posts, 4,800 followers</span></li>
-                <li class="bad"><i>!</i><span>Profile photo found elsewhere</span></li>
-                <li class="ok"><i>&#10003;</i><span>Username has no random digits</span></li>
-              </ul>
-              <div class="c-verdict">Likely fake. Do not send money or OTPs.</div>
-            </div>
-          </div>
+        <article class="project">
+          <div class="project-top"><h2>Social Media Safety</h2><span class="project-type">College project</span></div>
+          <p>An awareness project about digital footprints, online privacy, account safety and responsible social media use, created with my CEP team.</p>
+          <div class="project-meta">React · Vite · Tailwind CSS</div>
+          <a class="project-link" href="https://github.com/ahmedgardi3119-cloud/social-media-safety" target="_blank" rel="noopener">Source code ↗</a>
+        </article>
+        <article class="project">
+          <div class="project-top"><h2>Chicken Albax</h2><span class="project-type">Website</span></div>
+          <p>A restaurant website project with a digital menu and responsive pages.</p>
+          <div class="project-meta">HTML · CSS · JavaScript</div>
+          <a class="project-link" href="https://github.com/ahmedgardi3119-cloud/chicken-albax" target="_blank" rel="noopener">Source code ↗</a>
         </article>
       </div>
     </section>
 
-    <!-- ================= ABOUT ================= -->
-    <section class="about" id="about" aria-labelledby="about-h">
-      <div class="wrap about-grid">
-        <div class="about-text rv">
-          <p class="kicker">02 &mdash; About</p>
-          <h2 id="about-h">About me</h2>
-          <p>I'm Ahmed Farooq Gardi, a final-year B.Sc. IT student at Mumbai University. I like taking a messy everyday process, like a shopkeeper's paper ledger, and turning it into something that simply works.</p>
-          <p>My projects cover the whole stack: designing the schema, writing the API, building the interface and putting it online. I use AI tools to move faster, then read and test the code until I understand how it behaves.</p>
-          <p>Right now I'm finishing my degree and looking for an internship where I can learn from experienced developers and contribute from the first week.</p>
-        </div>
-        <aside class="facts panel rv" aria-label="Quick facts">
-          <dl>
-            <div><dt>Name</dt><dd>Ahmed Farooq Gardi</dd></div>
-            <div><dt>Location</dt><dd>Thane, India</dd></div>
-            <div><dt>Studying</dt><dd>B.Sc. IT, Mumbai University</dd></div>
-            <div><dt>Focus</dt><dd>Full-stack web development</dd></div>
-            <div><dt>Looking for</dt><dd>Software developer internship</dd></div>
-          </dl>
-        </aside>
+    <section class="section" id="notes">
+      <div class="section-label">03 / What I’m learning</div>
+      <div class="section-content">
+        <p>Building a stronger foundation in programming and web development, with a current focus on:</p>
+        <ul class="plain-list">
+          <li>Java and object-oriented programming</li>
+          <li>HTML, CSS and JavaScript fundamentals</li>
+          <li>Python and backend development</li>
+          <li>Databases, APIs, Git and deployment workflows</li>
+        </ul>
+        <p class="small-note">I’m open to internship opportunities where I can learn, contribute and grow as a developer.</p>
       </div>
     </section>
 
-    <!-- ================= SKILLS ================= -->
-    <section class="skills" id="skills" aria-labelledby="skills-h">
-      <div class="wrap">
-        <div class="sec-head rv">
-          <p class="kicker">03 &mdash; Skills</p>
-          <h2 id="skills-h">What I work with</h2>
-        </div>
-        <div class="skill-grid">
-          <div class="panel rv"><h3>Frontend</h3><ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>React</li><li>Tailwind CSS</li><li>Vite</li></ul></div>
-          <div class="panel rv"><h3>Backend</h3><ul class="tags"><li>Node.js</li><li>Express</li><li>REST APIs</li><li>JWT auth</li><li>Python</li><li>Flask</li></ul></div>
-          <div class="panel rv"><h3>Databases</h3><ul class="tags"><li>MongoDB</li><li>PostgreSQL</li><li>SQL</li></ul></div>
-          <div class="panel rv"><h3>Tools</h3><ul class="tags"><li>Git</li><li>GitHub</li><li>VS Code</li><li>Vercel</li><li>GitHub Pages</li></ul></div>
-        </div>
+    <section class="section" id="contact">
+      <div class="section-label">04 / Contact</div>
+      <div class="section-content">
+        <p>Have an opportunity, a project idea or just want to connect? Feel free to reach out.</p>
+        <p class="contact-line"><a href="mailto:ahmedgardi.3119@gmail.com">ahmedgardi.3119@gmail.com</a> <button id="copy-email" type="button">Copy email</button></p>
+        <p class="social-line"><a href="https://github.com/ahmedgardi3119-cloud" target="_blank" rel="noopener">GitHub ↗</a></p>
       </div>
     </section>
 
-    <!-- ================= CONTACT ================= -->
-    <section class="contact" id="contact" aria-labelledby="contact-h">
-      <div class="wrap contact-grid">
-        <div class="rv">
-          <p class="kicker">04 &mdash; Contact</p>
-          <h2 id="contact-h">Let's talk.</h2>
-          <p class="c-lede">If you're hiring interns, or have a project that needs another pair of hands, write to me.</p>
-          <p class="mailrow">
-            <a class="mail" id="mailLink" href="mailto:ahmedgardi.3119@gmail.com">ahmedgardi.3119@gmail.com</a>
-            <button class="btn line sm" id="copyBtn" type="button">Copy address</button>
-            <span class="copied" id="copied" role="status" aria-live="polite"></span>
-          </p>
-        </div>
-        <form class="form panel rv" id="mailForm" novalidate>
-          <label>Your name<input id="fName" name="name" autocomplete="name" required /></label>
-          <label>Message<textarea id="fMsg" name="message" rows="4" required></textarea></label>
-          <div class="formrow">
-            <button class="btn solid" type="submit">Open in my email app</button>
-            <span class="formnote" id="formNote" role="status" aria-live="polite"></span>
-          </div>
-        </form>
-      </div>
-    </section>
+    <footer class="footer">
+      <span>Ahmed Farooq Gardi</span>
+      <span>Made with HTML, CSS &amp; JavaScript · <span id="year"></span></span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
   </main>
-
-  <footer class="foot">
-    <p>Ahmed Farooq Gardi</p>
-    <p><a href="https://github.com/ahmedgardi3119-cloud" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp; <span id="year"></span></p>
-  </footer>
-
   <script src="script.js"></script>
 </body>
 </html>
