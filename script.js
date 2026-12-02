@@ -39,11 +39,38 @@
     start();
   }
 
+  /* ---------- Bubbles: random, slow, rising ---------- */
+  [].slice.call(document.querySelectorAll(".bubbles")).forEach(function (box) {
+    var n = parseInt(box.getAttribute("data-count"), 10) || 12;
+    for (var i = 0; i < n; i++) {
+      var b = document.createElement("span");
+      var size = 8 + Math.random() * 34;
+      b.style.width = b.style.height = size.toFixed(0) + "px";
+      b.style.left = (Math.random() * 100).toFixed(1) + "%";
+      b.style.animationDuration = (12 + Math.random() * 16).toFixed(1) + "s";
+      b.style.animationDelay = (-Math.random() * 24).toFixed(1) + "s";
+      b.style.setProperty("--sway", (Math.random() * 80 - 40).toFixed(0) + "px");
+      box.appendChild(b);
+    }
+  });
+
+  /* ---------- Liquid glass: light follows the pointer ---------- */
+  if (!reduce) {
+    document.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch") return;
+      var g = e.target.closest && e.target.closest(".glass");
+      if (!g) return;
+      var r = g.getBoundingClientRect();
+      g.style.setProperty("--mx", (e.clientX - r.left).toFixed(0) + "px");
+      g.style.setProperty("--my", (e.clientY - r.top).toFixed(0) + "px");
+    }, { passive: true });
+  }
+
   /* ---------- Nav turns solid after the hero starts to scroll away ---------- */
   var nav = document.getElementById("nav");
   /* ---------- Parallax on the skyline layers ---------- */
   var layers = [].slice.call(document.querySelectorAll(".hero .layer[data-speed]"));
-  var sun = document.querySelector(".sun");
+  var orbs = [].slice.call(document.querySelectorAll(".orb"));
   var hero = document.getElementById("top");
   var ticking = false;
 
@@ -58,14 +85,16 @@
       var s = parseFloat(el.getAttribute("data-speed")) || 0;
       el.style.translate = "0 " + (y * s).toFixed(1) + "px";
     });
-    if (sun) sun.style.translate = "0 " + (y * 0.06).toFixed(1) + "px";
+    orbs.forEach(function (el, i) {
+      el.style.translate = "0 " + (y * (0.08 + i * 0.05)).toFixed(1) + "px";
+    });
   }
   window.addEventListener("scroll", function () {
     if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
   }, { passive: true });
   onScroll();
 
-  /* ---------- Departure board: letters settle when it scrolls into view ---------- */
+  /* ---------- Skills board: letters settle when it scrolls into view ---------- */
   var board = document.getElementById("board");
   var cells = [].slice.call(document.querySelectorAll("[data-flap]"));
   var CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
