@@ -5,23 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Ahmed Gardi – Full-Stack Developer, Thane</title>
   <meta name="description" content="Ahmed Farooq Gardi, a final-year B.Sc. IT student building full-stack web apps with React, Node.js, MongoDB and PostgreSQL. Open to developer internships." />
-  <meta name="theme-color" content="#0b7bb3" />
+  <meta name="theme-color" content="#030a16" />
   <meta property="og:title" content="Ahmed Gardi – Full-Stack Developer" />
   <meta property="og:description" content="Final-year B.Sc. IT student building billing, dashboard and awareness apps end to end. Open to internships." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
   <a class="skip" href="#work">Skip to projects</a>
-  <div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <canvas id="sea" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
-  <header class="nav glass" id="nav">
-    <a class="logo" href="#top" aria-label="Ahmed Gardi, back to top"><span>AG</span></a>
+  <header class="nav" id="nav">
+    <a class="logo" href="#top" aria-label="Ahmed Gardi, back to top"><span>AG</span>Ahmed Gardi</a>
     <nav aria-label="Primary">
       <a href="#work">Work</a>
       <a href="#about">About</a>
@@ -34,37 +36,49 @@
   <main>
     <!-- ================= HERO ================= -->
     <section class="hero" id="top" aria-labelledby="name">
-      <div class="glow" aria-hidden="true"></div>
-      <div class="rays" aria-hidden="true"></div>
-      <div class="orb o1" aria-hidden="true"></div>
-      <div class="orb o2" aria-hidden="true"></div>
-      <div class="orb o3" aria-hidden="true"></div>
-      <div class="bubbles" aria-hidden="true" data-count="16"></div>
-      <div class="layer far" aria-hidden="true" data-speed="0.10"></div>
-      <div class="sail" aria-hidden="true"><img class="boat" src="assets/boat.svg" alt="" width="120" height="120" /></div>
-      <div class="layer mid" aria-hidden="true" data-speed="0.20"></div>
-      <div class="layer near" aria-hidden="true" data-speed="0.32"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow rv"><span class="dot" aria-hidden="true"></span>Open to developer internships</p>
+          <h1 id="name" class="rv">Ahmed Farooq Gardi</h1>
+          <p class="role rv">Full-Stack Developer &middot; Thane, India</p>
+          <p class="lede rv">Final-year B.Sc. IT student. I build billing tools, dashboards and learning sites from the database up to the screen.</p>
+          <div class="cta rv">
+            <a class="btn solid" href="#work">View projects</a>
+            <a class="btn line" href="#contact">Get in touch</a>
+          </div>
+        </div>
 
-      <div class="hero-inner">
-        <p class="status glass"><span class="dot" aria-hidden="true"></span>Open to developer internships</p>
-        <h1 id="name" aria-label="Ahmed Gardi"><span class="mask"><span class="slide" id="fit">Ahmed Gardi</span></span></h1>
-        <p class="lede">Final-year B.Sc. IT student from Thane. I build billing tools, dashboards and learning sites from the database up to the screen.</p>
-        <div class="cta">
-          <a class="btn solid" href="#work">See my work</a>
-          <a class="btn line" href="#contact">Get in touch</a>
+        <div class="scene" id="scene" aria-hidden="true">
+          <div class="rig" id="rig">
+            <div class="card code">
+              <div class="bar"><i></i><i></i><i></i><span>routes/invoices.js</span></div>
+<pre><span class="k">router</span>.<span class="f">post</span>(<span class="s">"/invoices"</span>, auth, <span class="k">async</span> (req, res) =&gt; {
+  <span class="k">const</span> bill = <span class="k">await</span> Bill.<span class="f">create</span>(req.body);
+  <span class="k">await</span> Stock.<span class="f">deduct</span>(bill.items);
+  res.<span class="f">status</span>(<span class="n">201</span>).<span class="f">json</span>(bill);
+});</pre>
+            </div>
+            <div class="card stack">
+              <b>Stack</b>
+              <ul><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>PostgreSQL</li></ul>
+            </div>
+            <div class="card live-card"><span class="pulse"></span>B.Sc. IT &middot; Mumbai University</div>
+          </div>
         </div>
       </div>
+      <a class="scroll-cue" href="#work" aria-label="Scroll to projects"><span></span></a>
     </section>
 
     <!-- ================= WORK ================= -->
     <section class="work" id="work" aria-labelledby="work-h">
       <div class="wrap">
-        <div class="sec-head">
+        <div class="sec-head rv">
+          <p class="kicker">01 &mdash; Projects</p>
           <h2 id="work-h">Selected work</h2>
           <p id="ghNote">Three projects, each built end to end.</p>
         </div>
 
-        <article class="proj glass" id="p-inventory">
+        <article class="proj panel rv" id="p-inventory">
           <div class="proj-text">
             <h3>Inventory &amp; Billing System</h3>
             <p class="sum">A full-stack app for small shop owners: keep track of stock, bill customers at the counter and send the invoice to their WhatsApp.</p>
@@ -78,7 +92,7 @@
             <p class="live" id="live-inventory-billing-system"></p>
             <div class="proj-links"><a class="btn solid sm" href="https://github.com/ahmedgardi3119-cloud/inventory-billing-system" target="_blank" rel="noopener">View code on GitHub</a></div>
           </div>
-          <div class="proj-art" aria-hidden="true">
+          <div class="proj-art tilt" aria-hidden="true">
             <div class="receipt">
               <div class="r-head"><b>SHARMA GENERAL STORE</b><span>Sample invoice</span></div>
               <div class="r-meta"><span>INV-482913</span><span>23 Nov</span></div>
@@ -95,7 +109,7 @@
           </div>
         </article>
 
-        <article class="proj flip glass" id="p-student">
+        <article class="proj flip panel rv" id="p-student">
           <div class="proj-text">
             <h3>Student Dashboard</h3>
             <p class="sum">A student management dashboard with its own REST API and a cloud PostgreSQL database behind it.</p>
@@ -109,7 +123,7 @@
             <p class="live" id="live-student-dashboard"></p>
             <div class="proj-links"><a class="btn solid sm" href="https://github.com/ahmedgardi3119-cloud/student-dashboard" target="_blank" rel="noopener">View code on GitHub</a></div>
           </div>
-          <div class="proj-art" aria-hidden="true">
+          <div class="proj-art tilt" aria-hidden="true">
             <div class="sheet">
               <div class="s-bar"><b>Students</b><span class="s-add">+ Add student</span></div>
               <div class="s-row s-th"><span>Name</span><span>Age</span><span>Course</span><span></span></div>
@@ -121,7 +135,7 @@
           </div>
         </article>
 
-        <article class="proj glass" id="p-traces">
+        <article class="proj panel rv" id="p-traces">
           <div class="proj-text">
             <h3>Traces: Social Media Safety</h3>
             <p class="sum">A college community project: an interactive site that shows people what they leave behind online and how to protect it.</p>
@@ -138,7 +152,7 @@
               <a class="btn line sm" href="https://github.com/ahmedgardi3119-cloud/social-media-safety" target="_blank" rel="noopener">View code</a>
             </div>
           </div>
-          <div class="proj-art" aria-hidden="true">
+          <div class="proj-art tilt" aria-hidden="true">
             <div class="check">
               <div class="c-title">Fake account check</div>
               <ul>
@@ -157,21 +171,21 @@
     <!-- ================= ABOUT ================= -->
     <section class="about" id="about" aria-labelledby="about-h">
       <div class="wrap about-grid">
-        <div class="about-text">
-          <h2 id="about-h">About</h2>
+        <div class="about-text rv">
+          <p class="kicker">02 &mdash; About</p>
+          <h2 id="about-h">About me</h2>
           <p>I'm Ahmed Farooq Gardi, a final-year B.Sc. IT student at Mumbai University. I like taking a messy everyday process, like a shopkeeper's paper ledger, and turning it into something that simply works.</p>
           <p>My projects cover the whole stack: designing the schema, writing the API, building the interface and putting it online. I use AI tools to move faster, then read and test the code until I understand how it behaves.</p>
           <p>Right now I'm finishing my degree and looking for an internship where I can learn from experienced developers and contribute from the first week.</p>
         </div>
-        <aside class="ticket glass" aria-label="Quick facts">
-          <div class="t-top"><span>Developer</span><b>Thane, India</b></div>
+        <aside class="facts panel rv" aria-label="Quick facts">
           <dl>
             <div><dt>Name</dt><dd>Ahmed Farooq Gardi</dd></div>
+            <div><dt>Location</dt><dd>Thane, India</dd></div>
             <div><dt>Studying</dt><dd>B.Sc. IT, Mumbai University</dd></div>
             <div><dt>Focus</dt><dd>Full-stack web development</dd></div>
             <div><dt>Looking for</dt><dd>Software developer internship</dd></div>
           </dl>
-          <div class="t-stub"><span>Available from now</span></div>
         </aside>
       </div>
     </section>
@@ -179,29 +193,33 @@
     <!-- ================= SKILLS ================= -->
     <section class="skills" id="skills" aria-labelledby="skills-h">
       <div class="wrap">
-        <h2 id="skills-h">Skills</h2>
-        <div class="board glass" id="board" role="table" aria-label="Skills by area">
-          <div class="b-row b-head" role="row"><span role="columnheader">Area</span><span role="columnheader">What I work with</span></div>
-          <div class="b-row" role="row"><span class="b-line" role="cell" data-flap="Frontend"></span><span class="b-stops" role="cell" data-flap="HTML5 · CSS3 · JavaScript · React · Tailwind CSS · Vite"></span></div>
-          <div class="b-row" role="row"><span class="b-line" role="cell" data-flap="Backend"></span><span class="b-stops" role="cell" data-flap="Node.js · Express · REST APIs · JWT auth · Python · Flask"></span></div>
-          <div class="b-row" role="row"><span class="b-line" role="cell" data-flap="Databases"></span><span class="b-stops" role="cell" data-flap="MongoDB · PostgreSQL · SQL"></span></div>
-          <div class="b-row" role="row"><span class="b-line" role="cell" data-flap="Tools"></span><span class="b-stops" role="cell" data-flap="Git · GitHub · VS Code · Vercel · GitHub Pages"></span></div>
+        <div class="sec-head rv">
+          <p class="kicker">03 &mdash; Skills</p>
+          <h2 id="skills-h">What I work with</h2>
+        </div>
+        <div class="skill-grid">
+          <div class="panel rv"><h3>Frontend</h3><ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>React</li><li>Tailwind CSS</li><li>Vite</li></ul></div>
+          <div class="panel rv"><h3>Backend</h3><ul class="tags"><li>Node.js</li><li>Express</li><li>REST APIs</li><li>JWT auth</li><li>Python</li><li>Flask</li></ul></div>
+          <div class="panel rv"><h3>Databases</h3><ul class="tags"><li>MongoDB</li><li>PostgreSQL</li><li>SQL</li></ul></div>
+          <div class="panel rv"><h3>Tools</h3><ul class="tags"><li>Git</li><li>GitHub</li><li>VS Code</li><li>Vercel</li><li>GitHub Pages</li></ul></div>
         </div>
       </div>
     </section>
 
     <!-- ================= CONTACT ================= -->
     <section class="contact" id="contact" aria-labelledby="contact-h">
-      <div class="bubbles" aria-hidden="true" data-count="12"></div>
-      <div class="wrap contact-in">
-        <h2 id="contact-h">Let's talk.</h2>
-        <p class="c-lede">If you're hiring interns, or have a project that needs another pair of hands, write to me.</p>
-        <p class="mailrow">
-          <a class="mail" id="mailLink" href="mailto:ahmedgardi.3119@gmail.com">ahmedgardi.3119@gmail.com</a>
-          <button class="btn line sm" id="copyBtn" type="button">Copy address</button>
-          <span class="copied" id="copied" role="status" aria-live="polite"></span>
-        </p>
-        <form class="form glass" id="mailForm" novalidate>
+      <div class="wrap contact-grid">
+        <div class="rv">
+          <p class="kicker">04 &mdash; Contact</p>
+          <h2 id="contact-h">Let's talk.</h2>
+          <p class="c-lede">If you're hiring interns, or have a project that needs another pair of hands, write to me.</p>
+          <p class="mailrow">
+            <a class="mail" id="mailLink" href="mailto:ahmedgardi.3119@gmail.com">ahmedgardi.3119@gmail.com</a>
+            <button class="btn line sm" id="copyBtn" type="button">Copy address</button>
+            <span class="copied" id="copied" role="status" aria-live="polite"></span>
+          </p>
+        </div>
+        <form class="form panel rv" id="mailForm" novalidate>
           <label>Your name<input id="fName" name="name" autocomplete="name" required /></label>
           <label>Message<textarea id="fMsg" name="message" rows="4" required></textarea></label>
           <div class="formrow">
@@ -215,7 +233,7 @@
 
   <footer class="foot">
     <p>Ahmed Farooq Gardi</p>
-    <p><a href="https://github.com/ahmedgardi3119-cloud" target="_blank" rel="noopener">GitHub</a> &nbsp;·&nbsp; <span id="year"></span></p>
+    <p><a href="https://github.com/ahmedgardi3119-cloud" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp; <span id="year"></span></p>
   </footer>
 
   <script src="script.js"></script>
