@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f4">
+  <meta name="description" content="A little note from Ahmed to Amina.">
+  <title>For Amina ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><span>♡</span><span>✦</span><span>♡</span><span>✧</span><span>♡</span><span>✦</span></div>
+  <main class="stage">
+    <div class="top-note"><span class="tiny-heart">♥</span> a little something for you <span class="tiny-heart">♥</span></div>
+
+    <section class="screen active" data-screen="0" aria-labelledby="hello-title">
+      <div class="art hello-art" aria-hidden="true">
+        <div class="halo"></div><div class="bear"><div class="bear-ear left"></div><div class="bear-ear right"></div><div class="bear-face"><i class="eye e1"></i><i class="eye e2"></i><i class="cheek c1"></i><i class="cheek c2"></i><i class="nose"></i></div><div class="bear-body"><span>♡</span></div></div>
+        <span class="float-heart h1">♥</span><span class="float-heart h2">♡</span><span class="spark s1">✦</span><span class="spark s2">✧</span>
+      </div>
+      <p class="kicker">psst… Amina</p>
+      <h1 id="hello-title">I made a little<br><em>something for you</em></h1>
+      <p class="subtext">Can you give me a tiny moment of your time?</p>
+      <button class="primary" data-next>Open your surprise <span>♡</span></button>
+    </section>
+
+    <section class="screen" data-screen="1" aria-labelledby="sorry-title">
+      <div class="art letter-art" aria-hidden="true"><div class="envelope"><div class="letter">♡<small>for you</small></div></div><span class="float-heart h3">♥</span><span class="spark s3">✦</span></div>
+      <p class="kicker">from my heart</p>
+      <h2 id="sorry-title">Amina, I'm <em>sorry.</em></h2>
+      <p class="message">I know that I may have hurt you, and I don't want to brush your feelings aside. You matter to me, and I should have been more thoughtful.</p>
+      <p class="message">I'm not asking you to forget what happened. I just want you to know that I'm listening, I care, and I'll try to do better.</p>
+      <button class="primary" data-next>There's more… <span>♡</span></button>
+    </section>
+
+    <section class="screen" data-screen="2" aria-labelledby="hug-title">
+      <div class="art hug-art" aria-hidden="true"><div class="little-bear bear-left"><div class="mini-ear"></div><div class="mini-face">•ᴥ•</div><div class="mini-body">♡</div></div><div class="little-bear bear-right"><div class="mini-ear"></div><div class="mini-face">•ᴥ•</div><div class="mini-body">♡</div></div><div class="hug-heart">♥</div></div>
+      <p class="kicker">if you're comfortable</p>
+      <h2 id="hug-title">Can I send you<br><em>a big hug?</em></h2>
+      <p class="subtext">A warm, gentle, no-pressure virtual hug.</p>
+      <button class="primary" id="hug-button">Send me a hug <span>♡</span></button>
+      <p class="micro" id="hug-response" aria-live="polite"></p>
+      <button class="text-button" data-next>Continue</button>
+    </section>
+
+    <section class="screen" data-screen="3" aria-labelledby="promise-title">
+      <div class="art promise-art" aria-hidden="true"><div class="bouquet">🌷<span>🌸</span>🌷</div><div class="ribbon">for Amina</div><span class="spark s4">✦</span><span class="float-heart h4">♡</span></div>
+      <p class="kicker">one thing I want you to know</p>
+      <h2 id="promise-title">You deserve<br><em>kindness & care.</em></h2>
+      <p class="message">I'll work on showing that through my actions, not just words. Your feelings deserve patience, honesty, and respect.</p>
+      <button class="primary" data-next>One last thing… <span>♡</span></button>
+    </section>
+
+    <section class="screen final-screen" data-screen="4" aria-labelledby="final-title">
+      <div class="art final-art" aria-hidden="true"><div class="big-heart">♥</div><span class="orbit o1">♡</span><span class="orbit o2">✦</span><span class="orbit o3">♡</span></div>
+      <p class="kicker">with all my sincerity</p>
+      <h2 id="final-title">I'm sorry, <em>Amina.</em></h2>
+      <p class="message">You are special to me. I hope, when you're ready, we can talk and understand each other better.</p>
+      <p class="signature">— Ahmed <span>♡</span></p>
+      <button class="primary replay" id="replay">Read it again <span>↻</span></button>
+      <p class="micro">Take all the time you need. ♡</p>
+    </section>
+
+    <footer class="progress-wrap"><div class="progress"><span id="progress-bar"></span></div><span id="step-label">1 / 5</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
