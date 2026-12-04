@@ -1,25 +1,17 @@
 (() => {
-  const screens = [...document.querySelectorAll('.screen')];
-  const progress = document.getElementById('progress-bar');
-  const label = document.getElementById('step-label');
-  let current = 0;
-  function show(index) {
-    current = Math.max(0, Math.min(index, screens.length - 1));
-    screens.forEach((screen, i) => {
-      screen.classList.toggle('active', i === current);
-      if (i === current) screen.setAttribute('aria-hidden', 'false');
-      else screen.setAttribute('aria-hidden', 'true');
-    });
-    progress.style.width = ((current + 1) / screens.length * 100) + '%';
-    label.textContent = (current + 1) + ' / ' + screens.length;
-  }
-  document.querySelectorAll('[data-next]').forEach(button => button.addEventListener('click', () => show(current + 1)));
-  document.getElementById('replay').addEventListener('click', () => show(0));
-  document.getElementById('hug-button').addEventListener('click', () => {
-    const response = document.getElementById('hug-response');
-    response.textContent = 'Sending you the warmest virtual hug, Amina! ♡';
-    document.getElementById('hug-button').textContent = 'Hug sent! ♥';
-    document.querySelector('.hug-heart').textContent = '♥';
-  });
-  show(0);
+const message=document.getElementById('message'),sub=document.getElementById('submessage'),art=document.getElementById('art'),actions=document.getElementById('actions'),dots=[...document.querySelectorAll('.dots i')],toast=document.getElementById('toast'),scene=document.querySelector('.scene');
+let step=0,noCount=0;
+const bear=()=>`<svg class="characters" viewBox="0 0 360 250" role="img" aria-label="Two cute animal friends"><g stroke="#40343a" stroke-width="4" stroke-linejoin="round"><g transform="translate(5 0)"><circle cx="100" cy="75" r="25" fill="#a96b45"/><circle cx="151" cy="75" r="25" fill="#a96b45"/><ellipse cx="125" cy="108" rx="63" ry="58" fill="#b97b50"/><ellipse cx="125" cy="118" rx="31" ry="22" fill="#f1c8a8" stroke-width="2"/><circle cx="106" cy="103" r="4" fill="#29232a" stroke="none"/><circle cx="144" cy="103" r="4" fill="#29232a" stroke="none"/><ellipse cx="125" cy="114" rx="5" ry="4" fill="#443038" stroke="none"/><path d="M125 118q-5 8-11 2m11-2q5 8 11 2" fill="none" stroke-width="2"/><ellipse cx="90" cy="184" rx="43" ry="35" fill="#b97b50"/><ellipse cx="160" cy="184" rx="43" ry="35" fill="#b97b50"/><circle cx="85" cy="132" r="9" fill="#ed9ba8" stroke="none"/><circle cx="165" cy="132" r="9" fill="#ed9ba8" stroke="none"/></g><g transform="translate(170 4)"><path d="M40 48l-2-22q20 4 29 19M125 45l8-20q-22 2-31 18" fill="#f7f6ee"/><path d="M40 48l-2-22q20 4 29 19M125 45l8-20q-22 2-31 18" fill="none"/><ellipse cx="84" cy="105" rx="59" ry="57" fill="#f8f7ed"/><ellipse cx="84" cy="118" rx="30" ry="20" fill="#fff" stroke-width="2"/><circle cx="66" cy="100" r="4" fill="#29232a" stroke="none"/><circle cx="103" cy="100" r="4" fill="#29232a" stroke="none"/><path d="M80 113q4-7 8 0q-4 7-8 0" fill="#443038" stroke="none"/><path d="M84 119q-7 8-12 1m12-1q7 8 12 1" fill="none" stroke-width="2"/><ellipse cx="52" cy="183" rx="42" ry="34" fill="#f8f7ed"/><ellipse cx="116" cy="183" rx="42" ry="34" fill="#f8f7ed"/><circle cx="45" cy="130" r="9" fill="#f2a5b4" stroke="none"/><circle cx="123" cy="130" r="9" fill="#f2a5b4" stroke="none"/></g></g><g fill="#ed4e8d"><path d="M176 35c-18-12-15-29-3-29 6 0 9 5 10 9 3-4 7-9 13-7 12 5 6 22-20 27"/><path d="M178 15c-12-8-10-20-2-20 4 0 6 3 7 6 2-3 5-6 9-5 8 4 4 15-14 19"/></g></svg>`;
+const puppy=()=>`<svg class="characters" viewBox="0 0 360 250" role="img" aria-label="A sad little puppy"><g stroke="#41404a" stroke-width="4" stroke-linejoin="round"><path d="M95 84Q40 48 38 116q-3 42 45 38M265 84q55-36 57 32 3 42-45 38" fill="#f8f8ef"/><ellipse cx="180" cy="118" rx="100" ry="82" fill="#fbfaf2"/><ellipse cx="180" cy="150" rx="48" ry="32" fill="#fff"/><path d="M140 113q12-15 24 0m32 0q12-15 24 0" fill="none" stroke-width="7" stroke-linecap="round"/><ellipse cx="180" cy="140" rx="7" ry="5" fill="#49404a"/><path d="M180 145q-8 13-16 5m16-5q8 13 16 5" fill="none" stroke-width="3"/><path d="M130 125q-12 28 1 40m99-40q12 28-1 40" fill="none" stroke="#73c9dc" stroke-width="7" stroke-linecap="round"/><path d="M126 184q-30 20-18 36m126-36q30 20 18 36" fill="#f8f8ef"/></g><g fill="#78cfe0"><path d="M125 158q-15 28 4 35q9-14-4-35"/><path d="M236 158q15 28-4 35q-9-14 4-35"/></g></svg>`;
+const firstArt=art.innerHTML;
+function update(){dots.forEach((d,i)=>d.classList.toggle('on',i===step));scene.classList.toggle('final',step===4)}
+function render(){if(step===0){message.textContent='Suno naa!!';art.innerHTML=firstArt;sub.textContent='Bas ek baar meri baat sun lo…';buttons('Bolo ♡','No');}
+else if(step===1){message.textContent='Ek baar aur soch lo';art.innerHTML=puppy();sub.textContent='Itna bhi gussa mat ho na…';buttons('Chalo maan gai','Final no');}
+else if(step===2){message.textContent='Manja na!! Kitna bhav khayegi';art.innerHTML=bear();sub.textContent='Please, ek chhoti si smile toh de do 🥺';buttons('Theek hai ♡','Abhi nahi');}
+else if(step===3){message.textContent='Achha, last time pooch raha hoon…';art.innerHTML=bear();sub.textContent='Mujhe tumhari smile bahut yaad aati hai';buttons('Maaf kiya ♡','Thoda aur manao');}
+else{message.textContent='Hehehe, I knew it!';art.innerHTML=bear();sub.textContent='Thank you for hearing me out, Amina. I’m sorry — Hussain ♡';actions.innerHTML='<button class="choice yes" id="again">Replay ♡</button>';document.getElementById('again').onclick=()=>{step=0;noCount=0;render()};}
+update();scene.animate([{opacity:.65,transform:'scale(.985)'},{opacity:1,transform:'scale(1)'}],{duration:450,easing:'ease-out'});}
+function buttons(a,b){actions.innerHTML='<button class="choice yes" id="yesBtn"></button><button class="choice no" id="noBtn"></button>';document.getElementById('yesBtn').textContent=a;document.getElementById('noBtn').textContent=b;document.getElementById('yesBtn').onclick=()=>{step=Math.min(step+1,4);render()};document.getElementById('noBtn').onclick=()=>{noCount++;if(step===0){sub.textContent=['Arey sun toh lo na 🥺','Please Amina, bas 2 minute…','Ek baar meri baat sun lo ❤️'][Math.min(noCount-1,2)];toastMsg('No pressure… bas ek baar sun lo ♡')}else if(step===1){sub.textContent='Pakka last time… please? 🥺';toastMsg('A tiny request from Hussain ♡')}else{toastMsg('I’ll wait until you’re ready ♡');document.getElementById('noBtn').textContent='Okay';}}}
+function toastMsg(t){toast.textContent=t;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800)}
+render();
 })();
